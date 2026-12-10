@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:jatra_flow/core/app_theme.dart';
-import 'package:jatra_flow/pages/onboarding_1_page.dart';
 import 'package:jatra_flow/pages/login_page.dart';
 import 'package:jatra_flow/pages/signup_page.dart';
+import 'package:jatra_flow/pages/splash_screen.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -14,7 +14,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
 
-      home: const Onboarding1Page(),
+      home: const SplashScreen(),
 
       routes: {
         '/login': (context) => const LoginPage(),
