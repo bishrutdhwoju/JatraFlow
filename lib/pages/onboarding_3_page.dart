@@ -1,6 +1,6 @@
 
+import 'package:jatra_flow/pages/signup_page.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:jatra_flow/pages/login_page.dart';
 import 'package:jatra_flow/widgets/onboarding_layout.dart';
 
 class Onboarding3Page extends StatelessWidget {
@@ -21,7 +21,7 @@ class Onboarding3Page extends StatelessWidget {
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (_) => const LoginPage(),
+            builder: (_) => const SignupPage(),
           ),
         );
       },

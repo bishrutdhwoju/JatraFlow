@@ -1,7 +1,1 @@
-{
-  "dart.completeAutomatically": false,
-  "dart.updateImportsOnRename.enabled": false,
-  "editor.codeActionsOnSave": {
-    "source.organizeImports": "explicit"
-  }
-}
+{}

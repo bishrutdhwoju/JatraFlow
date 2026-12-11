@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 import 'package:jatra_flow/core/app_text_styles.dart';
 import 'package:jatra_flow/widgets/app_text_field.dart';
@@ -24,8 +23,9 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void _login() {
-    // UI only for now.
-    debugPrint('Login -> email: ${_email.text.trim()}');
+    // UI navigation only. Authentication will be added later.
+    Navigator.of(context)
+        .pushNamedAndRemoveUntil('/dashboard', (route) => false);
   }
 
   void _createAccount() {
@@ -58,10 +58,7 @@ class _LoginPageState extends State<LoginPage> {
           obscureText: true,
         ),
 
-        PrimaryButton(
-          label: 'Log in',
-          onPressed: _login,
-        ),
+        PrimaryButton(label: 'Log in', onPressed: _login),
 
         SizedBox(
           width: double.infinity,
@@ -70,9 +67,7 @@ class _LoginPageState extends State<LoginPage> {
             onPressed: _createAccount,
             style: OutlinedButton.styleFrom(
               foregroundColor: const Color(0xFF2D3E75),
-              side: const BorderSide(
-                color: Color(0xFFDCD3C2),
-              ),
+              side: const BorderSide(color: Color(0xFFDCD3C2)),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(4),
               ),
@@ -93,9 +88,7 @@ class _LoginPageState extends State<LoginPage> {
             onPressed: _volunteer,
             style: OutlinedButton.styleFrom(
               foregroundColor: const Color(0xFF2D3E75),
-              side: const BorderSide(
-                color: Color(0xFFDCD3C2),
-              ),
+              side: const BorderSide(color: Color(0xFFDCD3C2)),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(4),
               ),

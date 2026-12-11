@@ -1,3 +1,4 @@
+import 'package:jatra_flow/pages/dashboard_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:jatra_flow/core/app_theme.dart';
 import 'package:jatra_flow/pages/login_page.dart';
@@ -19,6 +20,7 @@ class MyApp extends StatelessWidget {
       routes: {
         '/login': (context) => const LoginPage(),
         '/signup': (context) => const SignupPage(),
+        '/dashboard': (context) => const DashboardPage(),
       },
     );
   }
