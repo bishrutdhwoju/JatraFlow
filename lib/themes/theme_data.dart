@@ -1,0 +1,35 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:jatra_flow/core/app_colors.dart';
+
+import 'package:jatra_flow/core/app_dimens.dart';
+import 'package:jatra_flow/core/app_text_styles.dart';
+
+ThemeData getApplicationTheme() {
+  return ThemeData(
+    useMaterial3: true,
+    fontFamily: 'Inter',
+    scaffoldBackgroundColor: AppColors.background,
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        padding: EdgeInsets.zero,
+        backgroundColor: AppColors.navy,
+        foregroundColor: AppColors.surface,
+        elevation: 0,
+        textStyle: AppTextStyles.buttonLabel,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppDimens.radius),
+        ),
+      ),
+    ),
+    colorScheme: const ColorScheme.light(
+      primary: AppColors.navy,
+      onPrimary: AppColors.surface,
+      surface: AppColors.surface,
+      onSurface: AppColors.text,
+    ),
+    textSelectionTheme: const TextSelectionThemeData(
+      cursorColor: AppColors.navy,
+      selectionHandleColor: AppColors.navy,
+    ),
+  );
+}
