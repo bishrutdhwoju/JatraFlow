@@ -1,6 +1,7 @@
 
 import 'dart:async';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:jatra_flow/core/app_text_styles.dart';
 import 'package:jatra_flow/pages/onboarding_1_page.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -42,10 +43,10 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: theme.scaffoldBackgroundColor,
+      backgroundColor: colors.surface,
       body: SafeArea(
         child: Stack(
           fit: StackFit.expand,
@@ -60,17 +61,17 @@ class _SplashScreenState extends State<SplashScreen> {
                   children: [
                     SvgPicture.asset(
                       'assets/images/jatraflow_logo.svg',
-                      width: 240,
+                      width: 208,
                       fit: BoxFit.contain,
                       semanticsLabel: 'JatraFlow logo',
                     ),
 
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 16),
 
                     Text(
                       'Know which galli is calm.',
                       textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium,
+                      style: AppTextStyles.body,
                     ),
                   ],
                 ),
@@ -87,7 +88,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   height: 24,
                   child: CircularProgressIndicator(
                     strokeWidth: 2.5,
-                    color: theme.colorScheme.primary,
+                    color: colors.primary,
                   ),
                 ),
               ),
