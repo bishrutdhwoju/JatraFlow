@@ -12,12 +12,14 @@ class FormPageScaffold extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.children,
+    this.showBrand = false,
   });
 
   final String barTitle;
   final String title;
   final String subtitle;
   final List<Widget> children;
+  final bool showBrand;
 
   @override
   Widget build(BuildContext context) {
@@ -27,17 +29,33 @@ class FormPageScaffold extends StatelessWidget {
         top: false,
         child: SingleChildScrollView(
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          padding: const EdgeInsets.all(AppDimens.pagePadding).copyWith(top: 24),
+          padding: const EdgeInsets.all(AppDimens.pagePadding)
+              .copyWith(top: 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppDimens.gap,
             children: [
               Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: showBrand
+                    ? CrossAxisAlignment.center
+                    : CrossAxisAlignment.start,
                 spacing: AppDimens.gapSmall,
                 children: [
-                  Text(title, style: AppTextStyles.heading),
-                  Text(subtitle, style: AppTextStyles.subheading),
+                  if (showBrand)
+                    Image.asset('assets/images/jatraflow_icon.png', height: 80),
+                  Text(
+                    title,
+                    style: showBrand
+                        ? AppTextStyles.heading.copyWith(
+                            color: Theme.of(context).colorScheme.primary,
+                          )
+                        : AppTextStyles.heading,
+                  ),
+                  Text(
+                    subtitle,
+                    textAlign: showBrand ? TextAlign.center : TextAlign.start,
+                    style: AppTextStyles.subheading,
+                  ),
                 ],
               ),
               ...children,

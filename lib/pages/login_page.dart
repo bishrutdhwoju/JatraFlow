@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:jatra_flow/core/app_text_styles.dart';
+import 'package:jatra_flow/core/app_dimens.dart';
 import 'package:jatra_flow/widgets/app_text_field.dart';
 import 'package:jatra_flow/widgets/form_page_scaffold.dart';
 import 'package:jatra_flow/widgets/primary_button.dart';
@@ -39,7 +39,9 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return FormPageScaffold(
+      showBrand: true,
       barTitle: 'Log in',
       title: 'Welcome back',
       subtitle: 'Log in to save routes and get alerts.',
@@ -61,45 +63,22 @@ class _LoginPageState extends State<LoginPage> {
         PrimaryButton(label: 'Log in', onPressed: _login),
 
         SizedBox(
-          width: double.infinity,
-          height: 46,
+          height: AppDimens.buttonHeight,
           child: OutlinedButton(
             onPressed: _createAccount,
             style: OutlinedButton.styleFrom(
-              foregroundColor: const Color(0xFF2D3E75),
-              side: const BorderSide(color: Color(0xFFDCD3C2)),
+              foregroundColor: colors.primary,
+              side: BorderSide(color: colors.primary),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: BorderRadius.circular(AppDimens.radius),
               ),
             ),
-            child: Text(
-              'Create an account',
-              style: AppTextStyles.label.copyWith(
-                color: const Color(0xFF2D3E75),
-              ),
-            ),
+            child: const Text('Create an account'),
           ),
         ),
-
-        SizedBox(
-          width: double.infinity,
-          height: 46,
-          child: OutlinedButton(
-            onPressed: _volunteer,
-            style: OutlinedButton.styleFrom(
-              foregroundColor: const Color(0xFF2D3E75),
-              side: const BorderSide(color: Color(0xFFDCD3C2)),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(4),
-              ),
-            ),
-            child: Text(
-              'Volunteer? Join with an invite code',
-              style: AppTextStyles.label.copyWith(
-                color: const Color(0xFF2D3E75),
-              ),
-            ),
-          ),
+        TextButton(
+          onPressed: _volunteer,
+          child: const Text('Volunteer? Join with an invite code'),
         ),
       ],
     );
