@@ -37,8 +37,7 @@ class _SignupPageState extends State<SignupPage> {
     return FormPageScaffold(
       barTitle: 'Create account',
       title: 'Create your account',
-      subtitle:
-          'Visitors can browse without one. An account lets you save a route and get alerts.',
+      subtitle: 'Save your routes and get crowd alerts.',
       children: [
         AppTextField(
           label: 'Name',
@@ -54,13 +53,21 @@ class _SignupPageState extends State<SignupPage> {
         ),
         AppTextField(
           label: 'Password',
-          hint: 'Password',
+          hint: 'Choose a password',
           helper: 'Use a password you do not use elsewhere.',
           controller: _password,
           obscureText: true,
         ),
         PrimaryButton(label: 'Create account', onPressed: _submit),
-        Text('Your location is never stored.', style: AppTextStyles.helper),
+        Text(
+          'Your location is never stored.',
+          textAlign: TextAlign.center,
+          style: AppTextStyles.helper,
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Already have an account? Log in'),
+        ),
       ],
     );
   }

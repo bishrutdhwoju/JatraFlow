@@ -3,8 +3,7 @@ import 'package:jatra_flow/core/app_dimens.dart';
 import 'package:jatra_flow/core/app_text_styles.dart';
 import 'package:jatra_flow/widgets/app_top_bar.dart';
 
-/// Shared layout of the form screens:
-/// navy top bar, heading + subheading, then the children with 16px gaps.
+/// Shared header and scrollable layout for login and signup.
 class FormPageScaffold extends StatelessWidget {
   const FormPageScaffold({
     super.key,
@@ -12,14 +11,12 @@ class FormPageScaffold extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.children,
-    this.showBrand = false,
   });
 
   final String barTitle;
   final String title;
   final String subtitle;
   final List<Widget> children;
-  final bool showBrand;
 
   @override
   Widget build(BuildContext context) {
@@ -36,24 +33,19 @@ class FormPageScaffold extends StatelessWidget {
             spacing: AppDimens.gap,
             children: [
               Column(
-                crossAxisAlignment: showBrand
-                    ? CrossAxisAlignment.center
-                    : CrossAxisAlignment.start,
                 spacing: AppDimens.gapSmall,
                 children: [
-                  if (showBrand)
-                    Image.asset('assets/images/jatraflow_icon.png', height: 80),
+                  Image.asset('assets/images/jatraflow_icon.png', height: 80),
                   Text(
                     title,
-                    style: showBrand
-                        ? AppTextStyles.heading.copyWith(
-                            color: Theme.of(context).colorScheme.primary,
-                          )
-                        : AppTextStyles.heading,
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.heading.copyWith(
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
                   ),
                   Text(
                     subtitle,
-                    textAlign: showBrand ? TextAlign.center : TextAlign.start,
+                    textAlign: TextAlign.center,
                     style: AppTextStyles.subheading,
                   ),
                 ],

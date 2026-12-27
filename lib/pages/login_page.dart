@@ -41,7 +41,6 @@ class _LoginPageState extends State<LoginPage> {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return FormPageScaffold(
-      showBrand: true,
       barTitle: 'Log in',
       title: 'Welcome back',
       subtitle: 'Log in to save routes and get alerts.',
