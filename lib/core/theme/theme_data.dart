@@ -9,6 +9,12 @@ ThemeData getApplicationTheme() {
     useMaterial3: true,
     fontFamily: 'Inter',
     scaffoldBackgroundColor: AppColors.background,
+    appBarTheme: AppBarTheme(
+      centerTitle: true,
+      backgroundColor: AppColors.navy,
+      foregroundColor: AppColors.surface,
+      titleTextStyle: AppTextStyles.topBarTitle,
+    ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         padding: EdgeInsets.zero,

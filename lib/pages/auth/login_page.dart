@@ -23,7 +23,6 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void _login() {
-    // UI navigation only. Authentication will be added later.
     Navigator.of(context)
         .pushNamedAndRemoveUntil('/dashboard', (route) => false);
   }
@@ -33,7 +32,6 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void _volunteer() {
-    // UI only for now.
     debugPrint('Volunteer button pressed');
   }
 

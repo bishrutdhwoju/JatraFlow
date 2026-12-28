@@ -3,7 +3,6 @@ import 'package:jatra_flow/core/theme/app_dimens.dart';
 import 'package:jatra_flow/core/theme/app_text_styles.dart';
 import 'package:jatra_flow/core/widgets/app_top_bar.dart';
 
-/// Shared header and scrollable layout for login and signup.
 class FormPageScaffold extends StatelessWidget {
   const FormPageScaffold({
     super.key,

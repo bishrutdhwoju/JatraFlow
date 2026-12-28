@@ -25,7 +25,6 @@ class _SignupPageState extends State<SignupPage> {
   }
 
   void _submit() {
-    // UI only for now: no auth, just log what was submitted (password hidden).
     debugPrint(
       'Signup -> name: ${_name.text.trim()}, email: ${_email.text.trim()}, '
       'password: ${'*' * _password.text.length}',

@@ -40,7 +40,6 @@ class OnboardingLayout extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Skip button
               SizedBox(
                 height: 44,
                 child: Align(
@@ -69,7 +68,6 @@ class OnboardingLayout extends StatelessWidget {
 
               const SizedBox(height: 8),
 
-              // Description
               Text(
                 description,
                 textAlign: TextAlign.center,
@@ -78,7 +76,6 @@ class OnboardingLayout extends StatelessWidget {
 
               const SizedBox(height: 20),
 
-              // Page indicators
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: List.generate(3, (index) {

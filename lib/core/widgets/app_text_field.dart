@@ -3,10 +3,6 @@ import 'package:jatra_flow/core/theme/app_colors.dart';
 import 'package:jatra_flow/core/theme/app_dimens.dart';
 import 'package:jatra_flow/core/theme/app_text_styles.dart';
 
-/// Label + input + optional helper text ("Field/..." in Figma).
-///
-/// The input is a fixed 42px box painted by [Container] so the height matches
-/// Figma exactly whatever the text metrics are.
 class AppTextField extends StatefulWidget {
   const AppTextField({
     super.key,
