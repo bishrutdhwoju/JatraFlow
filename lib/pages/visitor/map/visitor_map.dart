@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:jatra_flow/core/theme/app_colors.dart';
 import 'package:jatra_flow/core/theme/app_text_styles.dart';
 import 'package:jatra_flow/core/widgets/primary_button.dart';
 
@@ -22,7 +21,7 @@ class _VisitorMapState extends State<VisitorMap> {
   Widget _control(IconData icon, String label, int level) {
     return IconButton(
       tooltip: label,
-      icon: Icon(icon, color: AppColors.navy),
+      icon: Icon(icon, color: Theme.of(context).colorScheme.primary),
       onPressed: level < 0 || level > 3
           ? null
           : () {
@@ -36,7 +35,7 @@ class _VisitorMapState extends State<VisitorMap> {
     final colors = Theme.of(context).colorScheme;
     final panel = BoxDecoration(
       color: colors.surface,
-      border: Border.all(color: AppColors.border),
+      border: Border.all(color: colors.outlineVariant),
       borderRadius: BorderRadius.circular(10),
     );
     final width = MediaQuery.sizeOf(context).width;

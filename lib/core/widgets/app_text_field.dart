@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:jatra_flow/core/theme/app_colors.dart';
 import 'package:jatra_flow/core/theme/app_dimens.dart';
 import 'package:jatra_flow/core/theme/app_text_styles.dart';
 
@@ -54,7 +53,7 @@ class AppTextField extends StatelessWidget {
               horizontal: 13,
               vertical: 9,
             ),
-            enabledBorder: outline(AppColors.border),
+            enabledBorder: outline(colors.outlineVariant),
             focusedBorder: outline(colors.primary, 1.5),
             errorBorder: outline(colors.error),
             focusedErrorBorder: outline(colors.error, 1.5),

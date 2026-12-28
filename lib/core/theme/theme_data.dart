@@ -1,6 +1,6 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:jatra_flow/core/theme/app_colors.dart';
-
 import 'package:jatra_flow/core/theme/app_dimens.dart';
 import 'package:jatra_flow/core/theme/app_text_styles.dart';
 
@@ -11,6 +11,9 @@ ThemeData getApplicationTheme() {
     scaffoldBackgroundColor: AppColors.background,
     appBarTheme: AppBarTheme(
       centerTitle: true,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      systemOverlayStyle: SystemUiOverlayStyle.light,
       backgroundColor: AppColors.navy,
       foregroundColor: AppColors.surface,
       titleTextStyle: AppTextStyles.topBarTitle,
@@ -32,6 +35,8 @@ ThemeData getApplicationTheme() {
       onPrimary: AppColors.surface,
       surface: AppColors.surface,
       onSurface: AppColors.text,
+      onSurfaceVariant: AppColors.textMuted,
+      outlineVariant: AppColors.border,
     ),
     textSelectionTheme: const TextSelectionThemeData(
       cursorColor: AppColors.navy,

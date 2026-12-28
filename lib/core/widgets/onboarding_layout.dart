@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:jatra_flow/core/theme/app_colors.dart';
 import 'package:jatra_flow/core/theme/app_dimens.dart';
 import 'package:jatra_flow/core/theme/app_text_styles.dart';
 
@@ -87,7 +86,7 @@ class OnboardingLayout extends StatelessWidget {
                     width: isActive ? 22 : 7,
                     height: 7,
                     decoration: BoxDecoration(
-                      color: isActive ? colors.primary : AppColors.border,
+                      color: isActive ? colors.primary : colors.outlineVariant,
                       borderRadius: BorderRadius.circular(10),
                     ),
                   );
@@ -109,16 +108,12 @@ class OnboardingLayout extends StatelessWidget {
                         children: [
                           TextSpan(
                             text: 'I already have an account · ',
-                            style: TextStyle(
-                              color: AppColors.textMuted,
-                              fontSize: 12,
-                            ),
+                            style: AppTextStyles.helper,
                           ),
                           TextSpan(
                             text: 'Log in',
-                            style: TextStyle(
+                            style: AppTextStyles.helper.copyWith(
                               color: colors.primary,
-                              fontSize: 12,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
