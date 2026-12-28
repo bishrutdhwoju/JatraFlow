@@ -1,8 +1,8 @@
 
 import 'dart:async';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:jatra_flow/core/app_text_styles.dart';
-import 'package:jatra_flow/pages/onboarding_1_page.dart';
+import 'package:jatra_flow/core/theme/app_text_styles.dart';
+import 'package:jatra_flow/pages/onboarding/onboarding_1_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -60,7 +60,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     SvgPicture.asset(
-                      'assets/images/jatraflow_logo.svg',
+                      'assets/images/splash/jatraflow_logo.svg',
                       width: 208,
                       fit: BoxFit.contain,
                       semanticsLabel: 'JatraFlow logo',

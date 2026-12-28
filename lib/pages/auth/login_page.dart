@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:jatra_flow/core/app_dimens.dart';
-import 'package:jatra_flow/widgets/app_text_field.dart';
-import 'package:jatra_flow/widgets/form_page_scaffold.dart';
-import 'package:jatra_flow/widgets/primary_button.dart';
+import 'package:jatra_flow/core/theme/app_dimens.dart';
+import 'package:jatra_flow/core/widgets/app_text_field.dart';
+import 'package:jatra_flow/core/widgets/form_page_scaffold.dart';
+import 'package:jatra_flow/core/widgets/primary_button.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});

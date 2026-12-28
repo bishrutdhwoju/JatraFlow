@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:jatra_flow/core/app_colors.dart';
-import 'package:jatra_flow/core/app_dimens.dart';
-import 'package:jatra_flow/core/app_text_styles.dart';
+import 'package:jatra_flow/core/theme/app_colors.dart';
+import 'package:jatra_flow/core/theme/app_dimens.dart';
+import 'package:jatra_flow/core/theme/app_text_styles.dart';
 
 /// Label + input + optional helper text ("Field/..." in Figma).
 ///

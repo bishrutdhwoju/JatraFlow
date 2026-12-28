@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:jatra_flow/core/app_dimens.dart';
+import 'package:jatra_flow/core/theme/app_dimens.dart';
 
 /// Filled navy button, 46px tall ("Button/..." in Figma).
 class PrimaryButton extends StatelessWidget {

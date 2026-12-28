@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:jatra_flow/core/app_colors.dart';
+import 'package:jatra_flow/core/theme/app_colors.dart';
 
 /// Every style is (font size, line height, weight, colour) from Figma.
 abstract final class AppTextStyles {

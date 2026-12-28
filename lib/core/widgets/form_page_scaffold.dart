@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:jatra_flow/core/app_dimens.dart';
-import 'package:jatra_flow/core/app_text_styles.dart';
-import 'package:jatra_flow/widgets/app_top_bar.dart';
+import 'package:jatra_flow/core/theme/app_dimens.dart';
+import 'package:jatra_flow/core/theme/app_text_styles.dart';
+import 'package:jatra_flow/core/widgets/app_top_bar.dart';
 
 /// Shared header and scrollable layout for login and signup.
 class FormPageScaffold extends StatelessWidget {
@@ -35,7 +35,7 @@ class FormPageScaffold extends StatelessWidget {
               Column(
                 spacing: AppDimens.gapSmall,
                 children: [
-                  Image.asset('assets/images/jatraflow_icon.png', height: 80),
+                  Image.asset('assets/images/splash/jatraflow_icon.png', height: 80),
                   Text(
                     title,
                     textAlign: TextAlign.center,

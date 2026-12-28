@@ -1,9 +1,9 @@
-import 'package:jatra_flow/pages/dashboard_page.dart';
+import 'package:jatra_flow/pages/visitor/dashboard/dashboard_page.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:jatra_flow/themes/theme_data.dart';
-import 'package:jatra_flow/pages/login_page.dart';
-import 'package:jatra_flow/pages/signup_page.dart';
-import 'package:jatra_flow/pages/splash_screen.dart';
+import 'package:jatra_flow/core/theme/theme_data.dart';
+import 'package:jatra_flow/pages/auth/login_page.dart';
+import 'package:jatra_flow/pages/auth/signup_page.dart';
+import 'package:jatra_flow/pages/splash/splash_screen.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
