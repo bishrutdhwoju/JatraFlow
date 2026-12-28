@@ -38,14 +38,8 @@ class _DashboardPageState extends State<DashboardPage> {
 
   final List<Widget> _pages = [
     const VisitorMap(),
-    Image.asset(
-      'assets/images/onboarding/onboarding_2.png',
-      semanticLabel: 'Sample route',
-    ),
-    Image.asset(
-      'assets/images/onboarding/onboarding_3.png',
-      semanticLabel: 'Sample alerts',
-    ),
+    Text('No route selected yet.', style: AppTextStyles.body),
+    Text('No alerts yet.', style: AppTextStyles.body),
     Text('No preferences set yet.', style: AppTextStyles.body),
   ];
 
