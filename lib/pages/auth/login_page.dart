@@ -12,6 +12,7 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  final _formKey = GlobalKey<FormState>();
   final _email = TextEditingController();
   final _password = TextEditingController();
 
@@ -23,6 +24,7 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void _login() {
+    if (!_formKey.currentState!.validate()) return;
     Navigator.of(context)
         .pushNamedAndRemoveUntil('/dashboard', (route) => false);
   }
@@ -38,46 +40,49 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return FormPageScaffold(
-      barTitle: 'Log in',
-      title: 'Welcome back',
-      subtitle: 'Log in to save routes and get alerts.',
-      children: [
-        AppTextField(
-          label: 'Email',
-          hint: 'name@example.com',
-          controller: _email,
-          keyboardType: TextInputType.emailAddress,
-        ),
-
-        AppTextField(
-          label: 'Password',
-          hint: 'Password',
-          controller: _password,
-          obscureText: true,
-        ),
-
-        PrimaryButton(label: 'Log in', onPressed: _login),
-
-        SizedBox(
-          height: AppDimens.buttonHeight,
-          child: OutlinedButton(
-            onPressed: _createAccount,
-            style: OutlinedButton.styleFrom(
-              foregroundColor: colors.primary,
-              side: BorderSide(color: colors.primary),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(AppDimens.radius),
-              ),
-            ),
-            child: const Text('Create an account'),
+    return Form(
+      key: _formKey,
+      child: FormPageScaffold(
+        barTitle: 'Log in',
+        title: 'Welcome back',
+        subtitle: 'Log in to save routes and get alerts.',
+        children: [
+          AppTextField(
+            label: 'Email',
+            hint: 'name@example.com',
+            controller: _email,
+            keyboardType: TextInputType.emailAddress,
           ),
-        ),
-        TextButton(
-          onPressed: _volunteer,
-          child: const Text('Volunteer? Join with an invite code'),
-        ),
-      ],
+
+          AppTextField(
+            label: 'Password',
+            hint: 'Password',
+            controller: _password,
+            obscureText: true,
+          ),
+
+          PrimaryButton(label: 'Log in', onPressed: _login),
+
+          SizedBox(
+            height: AppDimens.buttonHeight,
+            child: OutlinedButton(
+              onPressed: _createAccount,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: colors.primary,
+                side: BorderSide(color: colors.primary),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppDimens.radius),
+                ),
+              ),
+              child: const Text('Create an account'),
+            ),
+          ),
+          TextButton(
+            onPressed: _volunteer,
+            child: const Text('Volunteer? Join with an invite code'),
+          ),
+        ],
+      ),
     );
   }
 }

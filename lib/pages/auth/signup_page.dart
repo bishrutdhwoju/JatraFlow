@@ -12,6 +12,7 @@ class SignupPage extends StatefulWidget {
 }
 
 class _SignupPageState extends State<SignupPage> {
+  final _formKey = GlobalKey<FormState>();
   final _name = TextEditingController();
   final _email = TextEditingController();
   final _password = TextEditingController();
@@ -25,6 +26,7 @@ class _SignupPageState extends State<SignupPage> {
   }
 
   void _submit() {
+    if (!_formKey.currentState!.validate()) return;
     debugPrint(
       'Signup -> name: ${_name.text.trim()}, email: ${_email.text.trim()}, '
       'password: ${'*' * _password.text.length}',
@@ -33,41 +35,44 @@ class _SignupPageState extends State<SignupPage> {
 
   @override
   Widget build(BuildContext context) {
-    return FormPageScaffold(
-      barTitle: 'Create account',
-      title: 'Create your account',
-      subtitle: 'Save your routes and get crowd alerts.',
-      children: [
-        AppTextField(
-          label: 'Name',
-          hint: 'Your name',
-          controller: _name,
-          keyboardType: TextInputType.name,
-        ),
-        AppTextField(
-          label: 'Email',
-          hint: 'name@example.com',
-          controller: _email,
-          keyboardType: TextInputType.emailAddress,
-        ),
-        AppTextField(
-          label: 'Password',
-          hint: 'Choose a password',
-          helper: 'Use a password you do not use elsewhere.',
-          controller: _password,
-          obscureText: true,
-        ),
-        PrimaryButton(label: 'Create account', onPressed: _submit),
-        Text(
-          'Your location is never stored.',
-          textAlign: TextAlign.center,
-          style: AppTextStyles.helper,
-        ),
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: const Text('Already have an account? Log in'),
-        ),
-      ],
+    return Form(
+      key: _formKey,
+      child: FormPageScaffold(
+        barTitle: 'Create account',
+        title: 'Create your account',
+        subtitle: 'Save your routes and get crowd alerts.',
+        children: [
+          AppTextField(
+            label: 'Name',
+            hint: 'Your name',
+            controller: _name,
+            keyboardType: TextInputType.name,
+          ),
+          AppTextField(
+            label: 'Email',
+            hint: 'name@example.com',
+            controller: _email,
+            keyboardType: TextInputType.emailAddress,
+          ),
+          AppTextField(
+            label: 'Password',
+            hint: 'Choose a password',
+            helper: 'Use a password you do not use elsewhere.',
+            controller: _password,
+            obscureText: true,
+          ),
+          PrimaryButton(label: 'Create account', onPressed: _submit),
+          Text(
+            'Your location is never stored.',
+            textAlign: TextAlign.center,
+            style: AppTextStyles.helper,
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Already have an account? Log in'),
+          ),
+        ],
+      ),
     );
   }
 }

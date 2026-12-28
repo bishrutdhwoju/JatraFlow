@@ -3,7 +3,7 @@ import 'package:jatra_flow/core/theme/app_colors.dart';
 import 'package:jatra_flow/core/theme/app_dimens.dart';
 import 'package:jatra_flow/core/theme/app_text_styles.dart';
 
-class AppTextField extends StatefulWidget {
+class AppTextField extends StatelessWidget {
   const AppTextField({
     super.key,
     required this.label,
@@ -22,61 +22,50 @@ class AppTextField extends StatefulWidget {
   final bool obscureText;
 
   @override
-  State<AppTextField> createState() => _AppTextFieldState();
-}
-
-class _AppTextFieldState extends State<AppTextField> {
-  final _focus = FocusNode();
-
-  @override
-  void initState() {
-    super.initState();
-    _focus.addListener(() => setState(() {}));
-  }
-
-  @override
-  void dispose() {
-    _focus.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    OutlineInputBorder outline(Color color, [double width = 1]) {
+      return OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AppDimens.radius),
+        borderSide: BorderSide(color: color, width: width),
+      );
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: AppDimens.gapSmall,
       children: [
-        Text(widget.label, style: AppTextStyles.label),
-        Container(
-          height: AppDimens.fieldHeight,
-          alignment: Alignment.centerLeft,
-          padding: const EdgeInsets.symmetric(horizontal: 13),
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(AppDimens.radius),
-            border: Border.all(
-              color: _focus.hasFocus ? AppColors.navy : AppColors.border,
-              width: _focus.hasFocus ? 1.5 : 1,
+        Text(label, style: AppTextStyles.label),
+        TextFormField(
+          controller: controller,
+          obscureText: obscureText,
+          keyboardType: keyboardType,
+          style: AppTextStyles.input,
+          decoration: InputDecoration(
+            hintText: hint,
+            hintStyle: AppTextStyles.hint,
+            helperText: helper,
+            helperStyle: AppTextStyles.helper,
+            helperMaxLines: 2,
+            filled: true,
+            fillColor: colors.surface,
+            isDense: true,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 13,
+              vertical: 9,
             ),
+            enabledBorder: outline(AppColors.border),
+            focusedBorder: outline(colors.primary, 1.5),
+            errorBorder: outline(colors.error),
+            focusedErrorBorder: outline(colors.error, 1.5),
           ),
-          child: TextField(
-            controller: widget.controller,
-            focusNode: _focus,
-            obscureText: widget.obscureText,
-            keyboardType: widget.keyboardType,
-            style: AppTextStyles.input,
-            cursorColor: AppColors.navy,
-            decoration: InputDecoration(
-              hintText: widget.hint,
-              hintStyle: AppTextStyles.hint,
-              border: InputBorder.none,
-              isCollapsed: true,
-              contentPadding: EdgeInsets.zero,
-            ),
-          ),
+          validator: (value) {
+            if (value == null || value.trim().isEmpty) {
+              return '$label is required.';
+            }
+            return null;
+          },
         ),
-        if (widget.helper != null)
-          Text(widget.helper!, style: AppTextStyles.helper),
       ],
     );
   }
