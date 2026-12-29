@@ -68,7 +68,13 @@ class _SignupPageState extends State<SignupPage> {
             style: AppTextStyles.helper,
           ),
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () {
+              if (Navigator.canPop(context)) {
+                Navigator.pop(context);
+              } else {
+                Navigator.pushReplacementNamed(context, '/login');
+              }
+            },
             child: const Text('Already have an account? Log in'),
           ),
         ],

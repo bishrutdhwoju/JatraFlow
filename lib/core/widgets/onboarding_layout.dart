@@ -101,7 +101,7 @@ class OnboardingLayout extends StatelessWidget {
                 Center(
                   child: TextButton(
                     onPressed: () {
-                      Navigator.pushNamed(context, '/login');
+                      Navigator.pushReplacementNamed(context, '/login');
                     },
                     child: Text.rich(
                       TextSpan(

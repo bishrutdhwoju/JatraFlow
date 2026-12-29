@@ -14,14 +14,8 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       centerTitle: false,
       toolbarHeight: AppDimens.topBarHeight,
-      automaticallyImplyLeading: false,
       leadingWidth: 48,
-      titleSpacing: 0,
-      leading: IconButton(
-        onPressed: () => Navigator.of(context).maybePop(),
-        icon: const Icon(Icons.arrow_back, size: 24),
-        tooltip: 'Back',
-      ),
+      titleSpacing: Navigator.canPop(context) ? 0 : AppDimens.pagePadding,
       title: Text(title),
     );
   }
