@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Colour tokens taken from the Figma file.
 abstract final class AppColors {
   static const navy = Color(0xFF2D3E75);
   static const background = Color(0xFFF4EFE6);

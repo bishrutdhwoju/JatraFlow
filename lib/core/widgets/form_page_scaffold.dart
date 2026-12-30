@@ -1,10 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:jatra_flow/core/app_dimens.dart';
-import 'package:jatra_flow/core/app_text_styles.dart';
-import 'package:jatra_flow/widgets/app_top_bar.dart';
+import 'package:jatra_flow/core/theme/app_dimens.dart';
+import 'package:jatra_flow/core/theme/app_text_styles.dart';
+import 'package:jatra_flow/core/widgets/app_top_bar.dart';
 
-/// Shared layout of the form screens:
-/// navy top bar, heading + subheading, then the children with 16px gaps.
 class FormPageScaffold extends StatelessWidget {
   const FormPageScaffold({
     super.key,
@@ -27,17 +25,28 @@ class FormPageScaffold extends StatelessWidget {
         top: false,
         child: SingleChildScrollView(
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          padding: const EdgeInsets.all(AppDimens.pagePadding).copyWith(top: 24),
+          padding: const EdgeInsets.all(AppDimens.pagePadding)
+              .copyWith(top: 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppDimens.gap,
             children: [
               Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: AppDimens.gapSmall,
                 children: [
-                  Text(title, style: AppTextStyles.heading),
-                  Text(subtitle, style: AppTextStyles.subheading),
+                  Image.asset('assets/images/splash/jatraflow_icon.png', height: 80),
+                  Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.heading.copyWith(
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                  Text(
+                    subtitle,
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.subheading,
+                  ),
                 ],
               ),
               ...children,

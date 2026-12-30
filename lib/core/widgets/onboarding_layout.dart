@@ -1,8 +1,8 @@
-
 import 'package:material_ui/material_ui.dart';
-import 'package:jatra_flow/core/app_colors.dart';
-import 'package:jatra_flow/core/app_dimens.dart';
-import 'package:jatra_flow/core/app_text_styles.dart';
+import 'package:jatra_flow/core/theme/app_dimens.dart';
+import 'package:jatra_flow/core/theme/app_text_styles.dart';
+
+import 'package:jatra_flow/core/widgets/primary_button.dart';
 
 class OnboardingLayout extends StatelessWidget {
   const OnboardingLayout({
@@ -30,15 +30,15 @@ class OnboardingLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: colors.surface,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(AppDimens.pagePadding),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Skip button
               SizedBox(
                 height: 44,
                 child: Align(
@@ -46,11 +46,10 @@ class OnboardingLayout extends StatelessWidget {
                   child: showSkip
                       ? TextButton(
                           onPressed: onSkip,
-                          child: const Text(
+                          child: Text(
                             'Skip',
-                            style: TextStyle(
-                              color: AppColors.textMuted,
-                              fontSize: 12,
+                            style: AppTextStyles.label.copyWith(
+                              color: colors.primary,
                             ),
                           ),
                         )
@@ -58,34 +57,26 @@ class OnboardingLayout extends StatelessWidget {
                 ),
               ),
 
-              // Illustration
-              Image.asset(
-                image,
-                width: double.infinity,
-                height: 270,
-                fit: BoxFit.contain,
-              ),
-
+              Expanded(child: Image.asset(image, fit: BoxFit.contain)),
               const SizedBox(height: 24),
-
-              // Heading
               Text(
                 title,
-                style: AppTextStyles.heading,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.heading.copyWith(color: colors.primary),
               ),
 
               const SizedBox(height: 8),
 
-              // Description
               Text(
                 description,
+                textAlign: TextAlign.center,
                 style: AppTextStyles.body,
               ),
 
               const SizedBox(height: 20),
 
-              // Page indicators
               Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: List.generate(3, (index) {
                   final isActive = index == pageIndex;
 
@@ -95,62 +86,34 @@ class OnboardingLayout extends StatelessWidget {
                     width: isActive ? 22 : 7,
                     height: 7,
                     decoration: BoxDecoration(
-                      color: isActive
-                          ? AppColors.navy
-                          : AppColors.border,
+                      color: isActive ? colors.primary : colors.outlineVariant,
                       borderRadius: BorderRadius.circular(10),
                     ),
                   );
                 }),
               ),
 
-              const Spacer(),
+              const SizedBox(height: 36),
 
-              // Main button
-              SizedBox(
-                height: AppDimens.buttonHeight,
-                child: FilledButton(
-                  onPressed: onNext,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.navy,
-                    foregroundColor: AppColors.surface,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(
-                        AppDimens.radius,
-                      ),
-                    ),
-                  ),
-                  child: Text(
-                    buttonText,
-                    style: AppTextStyles.buttonLabel,
-                  ),
-                ),
-              ),
-
-              // Login link on final page
+              PrimaryButton(label: buttonText, onPressed: onNext),
               if (showLogin) ...[
                 const SizedBox(height: 8),
                 Center(
                   child: TextButton(
                     onPressed: () {
-                      Navigator.pushNamed(context, '/login');
+                      Navigator.pushReplacementNamed(context, '/login');
                     },
-                    child: const Text.rich(
+                    child: Text.rich(
                       TextSpan(
                         children: [
                           TextSpan(
                             text: 'I already have an account · ',
-                            style: TextStyle(
-                              color: AppColors.textMuted,
-                              fontSize: 12,
-                            ),
+                            style: AppTextStyles.helper,
                           ),
                           TextSpan(
                             text: 'Log in',
-                            style: TextStyle(
-                              color: AppColors.navy,
-                              fontSize: 12,
+                            style: AppTextStyles.helper.copyWith(
+                              color: colors.primary,
                               fontWeight: FontWeight.w600,
                             ),
                           ),

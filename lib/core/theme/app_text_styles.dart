@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:jatra_flow/core/app_colors.dart';
+import 'package:jatra_flow/core/theme/app_colors.dart';
 
-/// Every style is (font size, line height, weight, colour) from Figma.
 abstract final class AppTextStyles {
   static TextStyle _style(
     double size,
@@ -19,8 +18,10 @@ abstract final class AppTextStyles {
     );
   }
 
-  static final topBarTitle = _style(18, 24, FontWeight.w700, AppColors.surface);
-  static final heading = _style(28, 34, FontWeight.w700, AppColors.text);
+  static final topBarTitle = _style(18, 24, FontWeight.w700, AppColors.surface)
+      .copyWith(fontFamily: 'OpenSans');
+  static final heading = _style(28, 34, FontWeight.w700, AppColors.text)
+      .copyWith(fontFamily: 'OpenSans');
   static final subheading = _style(14, 20, FontWeight.w400, AppColors.textMuted);
   static final body = _style(16, 24, FontWeight.w400, AppColors.textMuted);
   static final label = _style(13, 18, FontWeight.w600, AppColors.text);

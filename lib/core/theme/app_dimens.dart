@@ -1,4 +1,3 @@
-/// Spacing and size tokens taken from the Figma file (390 x 844 frames).
 abstract final class AppDimens {
   static const pagePadding = 20.0;
   static const topBarHeight = 56.0;

@@ -1,8 +1,8 @@
 
 import 'package:material_ui/material_ui.dart';
-import 'package:jatra_flow/pages/onboarding_3_page.dart';
-import 'package:jatra_flow/pages/login_page.dart';
-import 'package:jatra_flow/widgets/onboarding_layout.dart';
+import 'package:jatra_flow/pages/onboarding/onboarding_3_page.dart';
+import 'package:jatra_flow/pages/auth/login_page.dart';
+import 'package:jatra_flow/core/widgets/onboarding_layout.dart';
 
 class Onboarding2Page extends StatelessWidget {
   const Onboarding2Page({super.key});
@@ -10,7 +10,7 @@ class Onboarding2Page extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return OnboardingLayout(
-      image: 'assets/images/onboarding_2.png',
+      image: 'assets/images/onboarding/onboarding_2.png',
       title: 'Find the best place to watch',
       description:
           'Ranked viewpoints and a route that avoids closed and Critical streets.',
